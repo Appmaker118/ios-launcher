@@ -17,14 +17,15 @@ jobs:
           cache: gradle
 
       - name: Make gradlew executable
-        run: chmod +x gradlew
+        run: chmod +x ios-launcher/gradlew
 
       - name: Build Debug APK
+        working-directory: ios-launcher
         run: ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: ios-launcher-debug-apk
-          path: android/app/build/outputs/apk/debug/*.apk
+          path: ios-launcher/android/app/build/outputs/apk/debug/*.apk
           retention-days: 7
