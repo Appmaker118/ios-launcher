@@ -20,7 +20,7 @@ jobs:
         uses: gradle/gradle-build-action@v2
         with:
           gradle-version: 8.2.1
-          arguments: assembleDebug --no-daemon
+          arguments: :app:assembleDebug --no-daemon
           build-root-directory: ios-launcher
 
       - name: Upload APK
