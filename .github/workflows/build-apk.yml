@@ -16,13 +16,12 @@ jobs:
           java-version: '17'
           cache: gradle
 
-      - name: Fix gradlew line endings and build
-        working-directory: ios-launcher
-        run: |
-          # Fix CRLF -> LF from Windows git
-          sed -i 's/\r$//' gradlew
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+      - name: Build Debug APK
+        uses: gradle/gradle-build-action@v2
+        with:
+          gradle-version: 8.2.1
+          arguments: assembleDebug --no-daemon
+          working-directory: ios-launcher
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
