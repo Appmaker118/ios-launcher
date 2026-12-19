@@ -16,16 +16,13 @@ jobs:
           java-version: '17'
           cache: gradle
 
-      - name: Download Gradle Wrapper
+      - name: Fix gradlew line endings and build
         working-directory: ios-launcher
         run: |
-          mkdir -p gradle/wrapper
-          curl -L -o gradle/wrapper/gradle-wrapper.jar https://github.com/gradle/gradle/raw/v8.2.1/gradle/wrapper/gradle-wrapper.jar
-
-      - name: Build Debug APK
-        working-directory: ios-launcher
-        run: |
-          java -jar gradle/wrapper/gradle-wrapper.jar assembleDebug --no-daemon
+          # Fix CRLF -> LF from Windows git
+          sed -i 's/\r$//' gradlew
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

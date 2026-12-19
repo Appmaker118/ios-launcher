@@ -112,13 +112,8 @@ if [ "$cygwin" = "true" -o "$msys" = "true" ] ; then
     set -- $APP_ARGS
 fi
 
-# Split up the JVM_OPTS And GRADLE_OPTS values into an array, following the shell quoting rules
-# This is needed because the shell uses space as a separator, but JVM_OPTS may contain spaces.
-function splitJvmOpts() {
-    JVM_OPTS=("$@")
-}
-eval splitJvmOpts $DEFAULT_JVM_OPTS $JAVA_OPTS $GRADLE_OPTS
+# Split up the JVM_OPTS And GRADLE_OPTS values into an array
+# POSIX sh compatible way
+set -- $DEFAULT_JVM_OPTS $JAVA_OPTS $GRADLE_OPTS "-Dorg.gradle.appname=$APP_BASE_NAME"
 
-JVM_OPTS[${#JVM_OPTS[*]}]="-Dorg.gradle.appname=$APP_BASE_NAME"
-
-exec "$JAVACMD" "${JVM_OPTS[@]}" -classpath "$CLASSPATH" org.gradle.wrapper.GradleWrapperMain "$@"
+exec "$JAVACMD" "$@" -classpath "$CLASSPATH" org.gradle.wrapper.GradleWrapperMain "$@"
