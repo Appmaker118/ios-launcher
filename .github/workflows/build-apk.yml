@@ -16,12 +16,14 @@ jobs:
           java-version: '17'
           cache: gradle
 
-      - name: Build Debug APK
+      - name: Build Debug APK (with retry for Maven rate limits)
         uses: gradle/gradle-build-action@v2
         with:
           gradle-version: 8.2.1
-          arguments: :app:assembleDebug --no-daemon
+          arguments: :app:assembleDebug --no-daemon -Dorg.gradle.internal.http.connectionTimeout=120000 -Dorg.gradle.internal.http.socketTimeout=120000
           build-root-directory: ios-launcher
+          cache-disabled: false
+          cache-read-only: false
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
