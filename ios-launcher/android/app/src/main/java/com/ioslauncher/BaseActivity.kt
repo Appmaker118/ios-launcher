@@ -15,7 +15,7 @@ import android.graphics.*
 import android.graphics.drawable.*
 import android.view.animation.OvershootInterpolator
 import android.animation.ObjectAnimator
-import android.animation.PathInterpolatorCompat
+import android.view.animation.PathInterpolator
 
 // Base Activity with Liquid Glass effect and spring-like animations
 open class BaseActivity : Activity() {
@@ -42,11 +42,11 @@ open class BaseActivity : Activity() {
             LayerDrawable(
                 arrayOf(
                     GradientDrawable().apply {
-                        color = android.graphics.Color.parseColor("#33FFFFFF")
+                        setColor(android.graphics.Color.parseColor("#33FFFFFF"))
                         shape = GradientDrawable.RECTANGLE
                     },
                     GradientDrawable().apply {
-                        color = android.graphics.Color.parseColor("#1AFFFFFF")
+                        setColor(android.graphics.Color.parseColor("#1AFFFFFF"))
                         shape = GradientDrawable.RECTANGLE
                     }
                 )
@@ -75,14 +75,13 @@ open class BaseActivity : Activity() {
 
     // Jiggle/wobble animation
     fun triggerJiggleAnimation(view: View) {
-        val originalX = view.x
         val shakeRange = 8f
 
         val shake = ObjectAnimator.ofFloat(view, "translationX",
             0f, shakeRange, -shakeRange, shakeRange / 2, 0f)
         shake.duration = 500
         shake.repeatCount = 2
-        shake.interpolator = PathInterpolatorCompat.create(0.4f, 0f, 0.2f, 1f)
+        shake.interpolator = PathInterpolator(0.4f, 0f, 0.2f, 1f)
         shake.start()
 
         // Reset after animation
