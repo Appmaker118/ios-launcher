@@ -16,8 +16,9 @@ jobs:
           java-version: '17'
           cache: gradle
 
-      - name: Make gradlew executable
-        run: chmod +x ios-launcher/gradlew
+      - name: Fix line endings for gradlew
+        working-directory: ios-launcher
+        run: sed -i 's/\r$//' gradlew && chmod +x gradlew
 
       - name: Build Debug APK
         working-directory: ios-launcher
