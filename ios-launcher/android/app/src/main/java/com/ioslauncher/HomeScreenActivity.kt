@@ -7,10 +7,7 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.text.TextUtils
-import android.util.DisplayMetrics
 import android.util.Log
 import android.view.*
 import android.view.WindowInsets.*
@@ -19,7 +16,7 @@ import androidx.core.view.*
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import java.util.*
-import java.text.SimpleDateFormat
+import java.util.Locale
 
 class HomeScreenActivity : BaseActivity() {
 
@@ -84,7 +81,8 @@ class HomeScreenActivity : BaseActivity() {
         for (appInfo in apps) {
             val btn = Button(this)
             btn.text = packageManager.getApplicationLabel(appInfo)
-            btn.setCompoundDrawablesWithIntrinsicBounds(appInfo.loadIcon(packageManager), 0, 0, 0)
+            val icon = appInfo.loadIcon(packageManager)
+            btn.setCompoundDrawablesWithIntrinsicBounds(icon, null, null, null)
             btn.setTextColor(Color.WHITE)
             btn.textSize = 14f
             btn.gravity = android.view.Gravity.CENTER

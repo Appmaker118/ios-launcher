@@ -8,11 +8,14 @@ import android.os.Looper
 import android.os.Vibrator
 import android.view.*
 import android.view.WindowInsets.*
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowCompat
 import android.graphics.*
 import android.graphics.drawable.*
-import android.os.Build
+import android.view.animation.OvershootInterpolator
+import android.animation.ObjectAnimator
+import android.animation.PathInterpolatorCompat
 
 // Base Activity with Liquid Glass effect and spring-like animations
 open class BaseActivity : Activity() {
@@ -39,11 +42,11 @@ open class BaseActivity : Activity() {
             LayerDrawable(
                 arrayOf(
                     GradientDrawable().apply {
-                        color = android.graphics.Color(0x33FFFFFF)
+                        color = android.graphics.Color.parseColor("#33FFFFFF")
                         shape = GradientDrawable.RECTANGLE
                     },
                     GradientDrawable().apply {
-                        color = android.graphics.Color(0x1AFFFFFF)
+                        color = android.graphics.Color.parseColor("#1AFFFFFF")
                         shape = GradientDrawable.RECTANGLE
                     }
                 )
@@ -66,7 +69,7 @@ open class BaseActivity : Activity() {
             .scaleX(to)
             .scaleY(to)
             .setDuration(duration)
-            .setInterpolator(android.view.animation.OvershootInterpolator(1.5f))
+            .setInterpolator(OvershootInterpolator(1.5f))
             .start()
     }
 
@@ -75,11 +78,11 @@ open class BaseActivity : Activity() {
         val originalX = view.x
         val shakeRange = 8f
 
-        val shake = android.animation.ObjectAnimator.ofFloat(view, "translationX",
+        val shake = ObjectAnimator.ofFloat(view, "translationX",
             0f, shakeRange, -shakeRange, shakeRange / 2, 0f)
         shake.duration = 500
         shake.repeatCount = 2
-        shake.interpolator = android.view.animation.PathInterpolatorCompat.create(0.4f, 0f, 0.2f, 1f)
+        shake.interpolator = PathInterpolatorCompat.create(0.4f, 0f, 0.2f, 1f)
         shake.start()
 
         // Reset after animation

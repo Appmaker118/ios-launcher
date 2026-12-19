@@ -18,33 +18,36 @@ class MaterialSearchView @JvmOverloads constructor(
 ) : FrameLayout(context, attrs, defStyle) {
 
     private var onQueryTextListener: OnQueryTextListener? = null
-    private var editText: EditText? = null
+    private lateinit var editText: EditText
+    private lateinit var closeBtn: ImageView
+    private lateinit var clearBtn: ImageView
 
     init {
         inflate(context, R.layout.material_search_view, this)
 
         editText = findViewById(R.id.searchEditText)
-        if (editText != null) {
-            editText.setOnKeyListener { _, keyCode, event ->
-                if (keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_UP) {
-                    onQueryTextListener?.onQueryTextSubmit(editText?.text?.toString())
-                    true
-                } else false
-            }
+        closeBtn = findViewById(R.id.closeBtn)
+        clearBtn = findViewById(R.id.clearBtn)
 
-            editText.addTextChangedListener(object : TextWatcher {
-                override fun afterTextChanged(s: Editable?) {}
-                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-                override fun onTextChanged(c: CharSequence?, start: Int, before: Int, count: Int) {
-                    onQueryTextListener?.onQueryTextChange(c?.toString() ?: "")
-                }
-            })
+        editText.setOnKeyListener { _, keyCode, event ->
+            if (keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_UP) {
+                onQueryTextListener?.onQueryTextSubmit(editText.text.toString())
+                true
+            } else false
         }
 
-        findViewById<ImageView>(R.id.closeBtn).setOnClickListener {
-            editText?.setText("")
-            editText?.setVisibility(View.GONE)
-            findViewById<ImageView>(R.id.clearBtn).setVisibility(View.GONE)
+        editText.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) {}
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(c: CharSequence?, start: Int, before: Int, count: Int) {
+                onQueryTextListener?.onQueryTextChange(c?.toString() ?: "")
+            }
+        })
+
+        closeBtn.setOnClickListener {
+            editText.setText("")
+            editText.setVisibility(View.GONE)
+            clearBtn.setVisibility(View.GONE)
         }
     }
 
@@ -58,23 +61,19 @@ class MaterialSearchView @JvmOverloads constructor(
     }
 
     fun startSearch() {
-        if (editText != null) {
-            editText.isEnabled = true
-            editText.isFocusable = true
-            editText.isFocusableInTouchMode = true
-            editText.requestFocus()
-            val inputMethodManager = context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-            inputMethodManager.showSoftInput(editText, InputMethodManager.SHOW_FORCED)
-        }
+        editText.isEnabled = true
+        editText.isFocusable = true
+        editText.isFocusableInTouchMode = true
+        editText.requestFocus()
+        val inputMethodManager = context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        inputMethodManager.showSoftInput(editText, InputMethodManager.SHOW_FORCED)
     }
 
     fun stopSearch() {
-        if (editText != null) {
-            editText.isEnabled = false
-            editText.isFocusable = false
-            editText.isFocusableInTouchMode = false
-            val inputMethodManager = context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-            inputMethodManager.hideSoftInputFromWindow(editText.windowToken, 0)
-        }
+        editText.isEnabled = false
+        editText.isFocusable = false
+        editText.isFocusableInTouchMode = false
+        val inputMethodManager = context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        inputMethodManager.hideSoftInputFromWindow(editText.windowToken, 0)
     }
 }
