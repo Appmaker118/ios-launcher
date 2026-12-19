@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.ioslauncher">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.ACTION_MAIN" />
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
@@ -14,7 +14,7 @@
 
     <application
         android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ic_launcher"
         android:label="iOS Launcher"
         android:theme="@style/Theme.iOSLauncher">
 
@@ -52,14 +52,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- PIN Entry Activity -->
-        <activity
-            android:name=".PinEntryActivity"
-            android:exported="false"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.iOSLauncher.LockScreen"
-            android:launchMode="singleTask"/>
 
         <!-- Home Screen Activity - Full iOS 27 experience -->
         <activity
@@ -100,7 +92,7 @@
         <service
             android:name=".EnhancedNotificationListenerService"
             android:exported="false"
-            android:permission="android.permission.BIND_NOTIFICATION_LISTENERR_SERVICE">
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
@@ -110,8 +102,7 @@
         <service
             android:name=".LockScreenService"
             android:exported="false"
-            android:enabled="true"
-            android:foregroundServices="true"/>
+            android:enabled="true"/>
 
         <!-- Control Center Service -->
         <service
