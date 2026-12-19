@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="8dp"
+    android:background="#1A1A1F">
+
+    <!-- App icon indicator circle -->
+    <View
+        android:layout_width="12dp"
+        android:layout_height="12dp"
+        android:background="#FFFFFF"
+        android:layout_marginEnd="8dp"/>
+
+    <!-- Notification content -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/notifTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:text="New Message"/>
+
+        <TextView
+            android:id="@+id/notifSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#8E8E93"
+            android:textSize="12sp"
+            android:text="Messages (2)" />
+    </LinearLayout>
+
+    <!-- Notification time -->
+    <TextView
+        android:id="@+id/notifTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="#8E8E93"
+        android:textSize="10sp"
+        android:text="12:30 PM"/>
+</LinearLayout>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#1A1A1F">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="80dp">
+
+        <!-- STATUS BAR -->
+        <View
+            android:id="@+id/statusBar"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:background="@drawable/status_bar_gradient"/>
+
+        <!-- DYNAMIC ISLAND - CENTERED at top -->
+        <LinearLayout
+            android:id="@+id/dynamicIsland"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- Island container - black pill, original iPhone size -->
+            <View
+                android:id="@+id/islandContainer"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_gravity="center_horizontal"
+                android:background="#000000"
+                android:elevation="4dp"/>
+
+            <!-- Island content - will be swapped based on live activity -->
+            <View
+                android:id="@+id/islandContent"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_gravity="center"
+                android:background="#FFFFFF"
+                android:layout_margin="8dp"/>
+        </LinearLayout>
+
+        <!-- SEARCH BAR -->
+        <com.ioslauncher.MaterialSearchView
+            android:id="@+id/searchBar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/search_bg"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"/>
+
+        <!-- App Grid -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/appGrid"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:padding="16dp"
+            android:scrollbars="none"/>
+
+        <!-- DOCK -->
+        <LinearLayout
+            android:id="@+id/dock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:background="@drawable/dock_bg"
+            android:padding="8dp"/>
+
+        <!-- App Library Button -->
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="App Library"
+            android:background="@drawable/button_bg"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:layout_margin="16dp"/>
+    </LinearLayout>
+</ScrollView>

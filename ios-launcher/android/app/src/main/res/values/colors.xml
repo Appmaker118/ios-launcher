@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- iOS 27 Liquid Glass Colors -->
+    <color name="glass_light">#40FFFFFF</color>
+    <color name="glass_medium">#30FFFFFF</color>
+    <color name="glass_dark">#20FFFFFF</color>
+    <color name="background_black">#1A1A1F</color>
+    <color name="background_dark">#2C2C2E</color>
+    <color name="background_elevated">#3A3A3C</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#8E8E93</color>
+    <color name="accent_blue">#007AFF</color>
+    <color name="accent_red">#FF6B6B</color>
+    <color name="separator">#8E8E93</color>
+</resources>

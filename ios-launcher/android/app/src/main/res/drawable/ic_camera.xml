@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFF"
+        android:path="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zM5 6h14v14H5V6zm2 12H7v-2h6v2zm1-7.44l1.45 1.45L14. 9 15.87l1.85 1.85.02.03L15.5 14.13l-.02-.03 1.37-1.43L17.83 11l-.98-.98L16.07 9.53l-1.45 1.45zM8.76 19l1.06-.96L12 16.08l1.34 2.01-.86 1.4L13.35 19l.94-.62L12 17.77 9.56 18.88 8.76 19zM5 15h14v-2H5v2zm0 2h14v-2H5v2zm0 2h14v-2H5v2z"/>
+</vector>

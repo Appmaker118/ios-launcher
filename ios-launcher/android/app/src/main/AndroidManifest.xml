@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.ioslauncher">
+
+    <uses-permission android:name="android.permission.ACTION_MAIN" />
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <uses-permission android:name="android.permission.WALLPAPER_CHANGED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="iOS Launcher"
+        android:theme="@style/Theme.iOSLauncher">
+
+        <!-- Main Launcher Activity -->
+        <activity
+            android:name=".MainLauncherActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateHidden">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="ioslauncher" />
+            </intent-filter>
+        </activity>
+
+        <!-- Lock Screen Activity -->
+        <activity
+            android:name=".LockScreenActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.iOSLauncher.LockScreen"
+            android:launchMode="singleTask"
+            android:finishOnTaskLaunch="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- PIN Entry Activity -->
+        <activity
+            android:name=".PinEntryActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.iOSLauncher.LockScreen"
+            android:launchMode="singleTask"/>
+
+        <!-- Home Screen Activity - Full iOS 27 experience -->
+        <activity
+            android:name=".HomeScreenActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.iOSLauncher.Home"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="stateHidden">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Control Center View (system overlay) -->
+        <activity
+            android:name=".ControlCenterView"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.iOSLauncher"
+            android:launchMode="singleTask"
+            android:finishOnTaskLaunch="true"
+            android:configChanges="orientation|keyboard|keyboardHidden|screenSize|smallestScreenSize"/>
+
+        <!-- Notification Panel -->
+        <activity
+            android:name=".NotificationPanelView"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.iOSLauncher"
+            android:launchMode="singleTask"
+            android:finishOnTaskLaunch="true"
+            android:configChanges="orientation|keyboard|keyboardHidden|screenSize|smallestScreenSize"/>
+
+        <!-- Enhanced Notification Listener Service -->
+        <service
+            android:name=".EnhancedNotificationListenerService"
+            android:exported="false"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENERR_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- Lock Screen Service - for wallpaper and lock screen effects -->
+        <service
+            android:name=".LockScreenService"
+            android:exported="false"
+            android:enabled="true"
+            android:foregroundServices="true"/>
+
+        <!-- Control Center Service -->
+        <service
+            android:name=".ControlCenterService"
+            android:exported="false"
+            android:enabled="true"/>
+
+        <!-- Dock Activity -->
+        <activity
+            android:name=".DockActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.iOSLauncher.Dock"
+            android:launchMode="singleTask" />
+
+        <!-- App Library Activity -->
+        <activity
+            android:name=".AppLibraryActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.iOSLauncher.AppLibrary"
+            android:launchMode="singleTask" />
+
+    </application>
+
+</manifest>
