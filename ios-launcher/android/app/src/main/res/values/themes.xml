@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- iOS 27 Theme - Liquid Glass -->
-    <style name="Theme.iOSLauncher" parent="Theme.Material.DayNoActionBar">
+    <style name="Theme.iOSLauncher" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="android:windowBackground">@color/background_black</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
@@ -10,7 +10,7 @@
     </style>
 
     <!-- Lock Screen Theme -->
-    <style name="Theme.iOSLauncher.LockScreen" parent="Theme.Material.Light.NoActionBar">
+    <style name="Theme.iOSLauncher.LockScreen" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="android:windowBackground">@color/background_black</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:windowFullscreen">true</item>
@@ -18,7 +18,7 @@
     </style>
 
     <!-- Home Screen Theme -->
-    <style name="Theme.iOSLauncher.Home" parent="Theme.Material.DayNoActionBar">
+    <style name="Theme.iOSLauncher.Home" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="android:windowBackground">@color/background_black</item>
         <item name="android:statusBarColor">@color/background_black</item>
         <item name="android:windowFullscreen">true</item>
@@ -26,13 +26,12 @@
     </style>
 
     <!-- Dock Theme -->
-    <style name="Theme.iOSLauncher.Dock" parent="Widget.Material.Button">
-        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+    <style name="Theme.iOSLauncher.Dock" parent="Widget.AppCompat.Button.Borderless">
         <item name="android:textColor">@color/text_primary</item>
     </style>
 
     <!-- App Library Theme -->
-    <style name="Theme.iOSLauncher.AppLibrary" parent="Theme.Material.DayNoActionBar">
+    <style name="Theme.iOSLauncher.AppLibrary" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="android:windowBackground">@color/background_black</item>
     </style>
 </resources>
