@@ -21,7 +21,7 @@ jobs:
         with:
           gradle-version: 8.2.1
           arguments: :app:assembleDebug --no-daemon
-          build-root-directory: ios-launcher
+          build-root-directory: ios-launcher/android
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
