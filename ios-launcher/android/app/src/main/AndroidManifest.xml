@@ -68,64 +68,6 @@
             </intent-filter>
         </activity>
 
-        <!-- Control Center View (system overlay) -->
-        <activity
-            android:name=".ControlCenterView"
-            android:exported="false"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.iOSLauncher"
-            android:launchMode="singleTask"
-            android:finishOnTaskLaunch="true"
-            android:configChanges="orientation|keyboard|keyboardHidden|screenSize|smallestScreenSize"/>
-
-        <!-- Notification Panel -->
-        <activity
-            android:name=".NotificationPanelView"
-            android:exported="false"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.iOSLauncher"
-            android:launchMode="singleTask"
-            android:finishOnTaskLaunch="true"
-            android:configChanges="orientation|keyboard|keyboardHidden|screenSize|smallestScreenSize"/>
-
-        <!-- Enhanced Notification Listener Service -->
-        <service
-            android:name=".EnhancedNotificationListenerService"
-            android:exported="false"
-            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
-            <intent-filter>
-                <action android:name="android.service.notification.NotificationListenerService" />
-            </intent-filter>
-        </service>
-
-        <!-- Lock Screen Service - for wallpaper and lock screen effects -->
-        <service
-            android:name=".LockScreenService"
-            android:exported="false"
-            android:enabled="true"/>
-
-        <!-- Control Center Service -->
-        <service
-            android:name=".ControlCenterService"
-            android:exported="false"
-            android:enabled="true"/>
-
-        <!-- Dock Activity -->
-        <activity
-            android:name=".DockActivity"
-            android:exported="false"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.iOSLauncher.Dock"
-            android:launchMode="singleTask" />
-
-        <!-- App Library Activity -->
-        <activity
-            android:name=".AppLibraryActivity"
-            android:exported="false"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.iOSLauncher.AppLibrary"
-            android:launchMode="singleTask" />
-
     </application>
 
 </manifest>
