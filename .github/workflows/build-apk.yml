@@ -16,6 +16,10 @@ jobs:
           java-version: '17'
           cache: gradle
 
+      - name: Fix gradlew line endings
+        working-directory: ios-launcher
+        run: sed -i 's/\r$//' gradlew && chmod +x gradlew
+
       - name: Build Debug APK
         working-directory: ios-launcher
         run: ./gradlew assembleDebug --no-daemon
